@@ -886,7 +886,7 @@ bool initialize(AuroraBackend auroraBackend, bool allowCpu) {
     wgpu::Limits supportedLimits{};
     g_adapter.GetLimits(&supportedLimits);
     wgpu::CompatibilityModeLimits compatibilityModeLimits{wgpu::CompatibilityModeLimits::Init{
-        .maxStorageBuffersInVertexStage = static_cast<uint32_t>(g_isMaliT720 ? 0 : 2),
+        .maxStorageBuffersInVertexStage = 2,
         .maxStorageBuffersInFragmentStage = static_cast<uint32_t>(g_isMaliT720 ? 0 : 2),
     }};
     const wgpu::Limits requiredLimits{
