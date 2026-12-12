@@ -64,6 +64,7 @@ static TextureWithSampler g_resampledFrameBuffer;
 static wgpu::Adapter g_adapter;
 wgpu::Instance g_instance;
 wgpu::AdapterInfo g_adapterInfo;
+bool g_isMaliT720 = false;
 static wgpu::SurfaceCapabilities g_surfaceCapabilities;
 bool g_hasCoreFeatures = false;
 bool g_dualSourceBlendingSupported = false;
@@ -865,6 +866,7 @@ bool initialize(AuroraBackend auroraBackend, bool allowCpu) {
   if (adapterName.IsUndefined()) {
     adapterName = wgpu::StringView("Unknown");
   }
+  g_isMaliT720 = std::string_view{adapterName}.find("Mali-T720") != std::string_view::npos;
   if (!allowCpu && g_adapterInfo.adapterType == wgpu::AdapterType::CPU && backend != wgpu::BackendType::Null) {
     Log.warn("Ignoring CPU adapter: {}", adapterName);
     g_adapterInfo = {};
@@ -885,7 +887,7 @@ bool initialize(AuroraBackend auroraBackend, bool allowCpu) {
     g_adapter.GetLimits(&supportedLimits);
     wgpu::CompatibilityModeLimits compatibilityModeLimits{wgpu::CompatibilityModeLimits::Init{
         .maxStorageBuffersInVertexStage = 2,
-        .maxStorageBuffersInFragmentStage = 2,
+        .maxStorageBuffersInFragmentStage = g_isMaliT720 ? 0 : 2,
     }};
     const wgpu::Limits requiredLimits{
         .nextInChain = &compatibilityModeLimits,

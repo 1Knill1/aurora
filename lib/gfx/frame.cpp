@@ -439,7 +439,7 @@ void initialize() {
   }
 
   {
-    constexpr std::array layoutEntries{
+    const std::array layoutEntries{
         // Vertex data buffer
         wgpu::BindGroupLayoutEntry{
             .binding = 0,
@@ -452,7 +452,7 @@ void initialize() {
         // Storage data buffer
         wgpu::BindGroupLayoutEntry{
             .binding = 1,
-            .visibility = wgpu::ShaderStage::Vertex | wgpu::ShaderStage::Fragment,
+            .visibility = webgpu::g_isMaliT720 ? wgpu::ShaderStage::Vertex : (wgpu::ShaderStage::Vertex | wgpu::ShaderStage::Fragment),
             .buffer =
                 wgpu::BufferBindingLayout{
                     .type = wgpu::BufferBindingType::ReadOnlyStorage,
